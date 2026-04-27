@@ -1,0 +1,145 @@
+{
+	"info": {
+		"_postman_id": "f4fea05c-0e1e-442f-b29b-72aafd61fd7d",
+		"name": "Paytrack - Desafio Técnico",
+		"description": "Collection para teste dos endpoints do desafio técnico de Analista de Integração.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Sincronização",
+			"item": [
+				{
+					"name": "Sincronizar Usuários",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/sincronizar",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"sincronizar"
+							]
+						},
+						"description": "Consome a API externa, filtra usuários adultos e persiste no banco."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Logs",
+			"item": [
+				{
+					"name": "Listar Logs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/logs-sincronizacao?limite=10&status_resposta=200",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"logs-sincronizacao"
+							],
+							"query": [
+								{
+									"key": "limite",
+									"value": "10"
+								},
+								{
+									"key": "status_resposta",
+									"value": "200"
+								}
+							]
+						},
+						"description": "Lista o histórico de sincronizações (campos resumidos)."
+					},
+					"response": []
+				},
+				{
+					"name": "Detalhes do Log",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/logs-sincronizacao/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"logs-sincronizacao",
+								"1"
+							]
+						},
+						"description": "Exibe os detalhes completos de um log, incluindo JSONs de requisição e resposta."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Usuários",
+			"item": [
+				{
+					"name": "Listar Usuários",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/usuarios?pagina=1&limite=150",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"usuarios"
+							],
+							"query": [
+								{
+									"key": "pagina",
+									"value": "1"
+								},
+								{
+									"key": "limite",
+									"value": "150"
+								}
+							]
+						},
+						"description": "Lista todos os usuários persistidos com suporte a paginação."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
